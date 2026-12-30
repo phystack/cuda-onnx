@@ -163,9 +163,9 @@ jobs:
             type=raw,value=latest
             type=raw,value=${{ needs.version-management.outputs.version }}
           labels: |
-            org.opencontainers.image.title=Phygrid CUDA ONNX
+            org.opencontainers.image.title=PhyStack CUDA ONNX
             org.opencontainers.image.description=ONNX Runtime base image for efficient CPU/GPU inference
-            org.opencontainers.image.vendor=Phygrid
+            org.opencontainers.image.vendor=PhyStack Holding Limited
             org.opencontainers.image.version=${{ needs.version-management.outputs.version }}
 
       - name: Build and push Docker image
