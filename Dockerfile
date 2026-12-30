@@ -1,5 +1,5 @@
 # ONNX Runtime with TensorRT EP - Multi-Stage Optimized
-# Extends Phygrid CUDA base with minimal ONNX-specific components
+# Extends PhyStack CUDA base with minimal ONNX-specific components
 # Multi-arch support for x86_64 and ARM64
 
 # Multi-stage build args for proper cross-platform support  
@@ -89,7 +89,7 @@ import os
 import platform
 
 def check_onnx_health():
-    print("=== Phygrid ONNX Runtime Health Check ===")
+    print("=== PhyStack ONNX Runtime Health Check ===")
     print(f"Architecture: {platform.machine()}")
     print(f"TensorRT version (from base): {os.getenv('TENSORRT_VERSION', 'unknown')}")
     
@@ -169,7 +169,7 @@ USER appuser
 CMD ["python", "/app/health_onnx.py"]
 
 # Optimized labels (updated for TensorRT 10.13.2 compatibility)
-LABEL maintainer="Phygrid"
+LABEL maintainer="PhyStack Holding Limited"
 LABEL base="phygrid/cuda-base"
 LABEL onnx.version="${ONNX_VERSION}"
 LABEL onnxruntime.gpu.version="${ORT_GPU_VERSION}"

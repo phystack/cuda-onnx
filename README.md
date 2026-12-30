@@ -105,11 +105,12 @@ result = session.run(None, {"input": input_data})
 ## Project Structure
 
 ```
-Dockerfile          # Multi-stage build (builder + runtime)
-VERSION             # Semver used by CI for tagging
+Dockerfile              # Multi-stage build (builder + runtime)
+VERSION                 # Semver used by CI for tagging
 .github/workflows/
   docker-build-deploy.yml   # Build, push, tag, release
-LICENSE
+LICENSE                 # MIT License (repository files only)
+THIRD_PARTY_NOTICES.md  # Third-party licenses for container image components
 ```
 
 ## Testing
@@ -139,9 +140,22 @@ Releases are fully automated. To publish a new version:
 - **Patch bump** -- push any change to `Dockerfile` on `main`. The pipeline auto-increments the patch version.
 - **Minor/major bump** -- edit the `VERSION` file directly (e.g., `2.0.0`) and push. The pipeline uses the new value as-is.
 
+## Third-Party Software & Licensing
+
+The [MIT License](./LICENSE) in this repository applies **only to the Dockerfiles, scripts, and documentation in this repository**.
+
+Built container images include third-party software governed by their respective upstream licenses, including:
+
+- **NVIDIA Software** (inherited from `cuda-base`): NVIDIA Deep Learning Container License, NVIDIA CUDA Toolkit EULA, NVIDIA cuDNN SLA, and NVIDIA TensorRT SLA
+- **Operating System & Media** (inherited from `cuda-base`): Ubuntu/Debian OS packages (GPL, LGPL, MIT, BSD, Apache-2.0, etc.) and FFmpeg (LGPL-2.1+)
+- **ONNX & CV Libraries**: ONNX Runtime (MIT), ONNX (Apache-2.0), OpenCV (Apache-2.0), SciPy (BSD-3-Clause), and Hugging Face Hub (Apache-2.0)
+
+See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for full details and upstream license references.
+
 ## Related Documentation
 
 - [phygrid/cuda-base](https://hub.docker.com/r/phygrid/cuda-base) -- upstream base image
 - [ONNX Runtime GPU docs](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html)
 - [TensorRT Execution Provider](https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html)
-- [LICENSE](./LICENSE) -- MIT
+- [LICENSE](./LICENSE) -- MIT (repository files only)
+- [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) -- third-party container image licenses
